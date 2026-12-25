@@ -1,0 +1,43 @@
+PATCH 2 of 2 — sqrt costs for znver1
+======================================================================
+Context regenerated 2026-12-25 against GCC master (gcc-mirror commit eb3a5bc50cff199934305bdd8ae0c0c19c5990c5); verified with git apply --check on a pristine checkout of that tree, both patches individually and in sequence.
+From: Darek Anderson <darek.m.anderson@gmail.com>
+Subject: [PATCH] i386: Fix sqrt costs in znver1_cost
+
+znver1_cost prices SQRTSS at COSTS_N_INSNS(10) and SQRTSD at
+COSTS_N_INSNS(15). Measured on a Ryzen 7 1700X (dependent chain of
+VSQRTPS/VSQRTPD with a 3-cycle VADDPD/VADDPS feedback, median of 9):
+
+  VSQRTPS xmm  latency ~14 cycles (chain 17.1 cycles incl. feedback)
+  VSQRTPD xmm  latency ~29 cycles at these operands; the value is
+               data-dependent, 20-29 across operand ranges
+
+LLVM's Znver1 scheduling model uses 14 and 20 for the same
+instructions, which agrees with the low end of what we measured.
+This patch takes 14 and 20.
+
+Throughput is not the issue (VSQRTPS reciprocal throughput measures
+4.0, matching uops.info); the latency figures are what the cost
+entries understate, by about 40% for SQRTSS.
+
+gcc/ChangeLog:
+
+	* config/i386/x86-tune-costs.h (znver1_cost): Set sqrtss
+	cost to COSTS_N_INSNS(14) and sqrtsd cost to
+	COSTS_N_INSNS(20).
+
+diff --git a/gcc/config/i386/x86-tune-costs.h b/gcc/config/i386/x86-tune-costs.h
+index 0e9652f..c0639a6 100644
+--- a/gcc/config/i386/x86-tune-costs.h
++++ b/gcc/config/i386/x86-tune-costs.h
+@@ -1721,8 +1721,8 @@ struct processor_costs znver1_cost = {
+   COSTS_N_INSNS (10),			/* cost of DIVSS instruction.  */
+   /* 9-13  */
+   COSTS_N_INSNS (13),			/* cost of DIVSD instruction.  */
+-  COSTS_N_INSNS (10),			/* cost of SQRTSS instruction.  */
+-  COSTS_N_INSNS (15),			/* cost of SQRTSD instruction.  */
++  COSTS_N_INSNS (14),			/* cost of SQRTSS instruction.  */
++  COSTS_N_INSNS (20),			/* cost of SQRTSD instruction.  */
+   COSTS_N_INSNS (3),			/* cost of CVTSS2SD etc.  */
+   /* Real latency is 4, but for split regs multiply cost of half op by 2.  */
+   COSTS_N_INSNS (6),			/* cost of 256bit VCVTPS2PD etc.  */

@@ -1,0 +1,46 @@
+PATCH 1 of 2 — dot_prod cost for znver1
+======================================================================
+Context regenerated 2026-12-25 against GCC master (gcc-mirror commit eb3a5bc50cff199934305bdd8ae0c0c19c5990c5); verified with git apply --check on a pristine checkout of that tree, both patches individually and in sequence.
+From: Darek Anderson <darek.m.anderson@gmail.com>
+Subject: [PATCH] i386: Fix dot_prod cost in znver1_cost
+
+The dot_prod entry in znver1_cost is {latency * throughput} = 1.
+On Zen 1 hardware VPMADDWD (the instruction the vectorizer's dot-product
+pattern produces) measures latency 3, reciprocal throughput 1.0 for the
+128-bit form, so the product is 3. VPMADDUBSW measures latency 4,
+throughput 1.0. Neither is close to 1.
+
+Measured on a Ryzen 7 1700X at 3.9 GHz with dependent-chain
+microbenchmarks (feedback chains that cannot collapse to a zero-operand
+fast path), median of 9 runs:
+
+  VPMADDWD xmm    latency 3 cycles (zero chain), 4.6 incl. a
+                  1-cycle dependent VPADDD in the feedback chain
+  VPMADDUBSW xmm  latency 4 cycles
+  VFMADD xmm      latency 5 cycles (matches the fma entry of 5)
+  VPSADBW xmm     latency 3 cycles (matches the sad entry of 3)
+
+With the cost at 1, the vectorizer under-unrolls dot-product
+reductions. An int16 dot-product loop compiled -O3 -march=znver1 runs
+0.0505 ns/element; the same loop under -mtune=znver2 or with
+-mprefer-vector-width=256 runs 0.0392-0.0396 ns/element, and an
+intrinsics version with 8 accumulator chains reaches 0.0349.
+
+gcc/ChangeLog:
+
+	* config/i386/x86-tune-costs.h (znver1_cost): Set dot_prod
+	cost to 3.
+
+diff --git a/gcc/config/i386/x86-tune-costs.h b/gcc/config/i386/x86-tune-costs.h
+index 0e9652f..6a77598 100644
+--- a/gcc/config/i386/x86-tune-costs.h
++++ b/gcc/config/i386/x86-tune-costs.h
+@@ -1740,7 +1740,7 @@ struct processor_costs znver1_cost = {
+      plus/minus operations per cycle but only one multiply.  This is adjusted
+      in ix86_reassociation_width.  */
+   4, 4, 3, 6,				/* reassoc int, fp, vec_int, vec_fp.  */
+-  {5, 1, 3},				/* latency times throughput of
++  {5, 3, 3},				/* latency times throughput of
+ 					   FMA/DOT_PROD_EXPR/SAD_EXPR,
+ 					   it's used to determine unroll
+ 					   factor in the vectorizer.  */

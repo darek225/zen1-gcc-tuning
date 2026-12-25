@@ -1,0 +1,173 @@
+START 2026-12-25T03:15:44-05:00
+0.26 0.83 1.68 1/770 230637
+cpu MHz		: 3899.739
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+BUILDS DONE 2026-12-25T03:16:01-05:00
+total 1064
+drwxrwxr-x 2 darek darek   4096 Dec 25 03:16 .
+drwxrwxr-x 5 darek darek   4096 Dec 25 03:15 ..
+-rwxrwxr-x 1 darek darek  39320 Dec 25 03:16 bench_nosplit
+-rwxrwxr-x 1 darek darek  43416 Dec 25 03:16 bench_prefetch
+-rwxrwxr-x 1 darek darek  39320 Dec 25 03:15 bench_split
+-rwxrwxr-x 1 darek darek  35224 Dec 25 03:15 bench_tune2
+-rwxrwxr-x 1 darek darek  35224 Dec 25 03:15 bench_vw256
+-rwxrwxr-x 1 darek darek  39320 Dec 25 03:15 bench_znver1
+-rw-rw-r-- 1 darek darek    162 Dec 25 03:16 quiet_run.log
+-rwxrwxr-x 1 darek darek 127776 Dec 25 03:15 tsvc_tune2
+-rwxrwxr-x 1 darek darek 140064 Dec 25 03:15 tsvc_tunebt
+-rwxrwxr-x 1 darek darek 127776 Dec 25 03:15 tsvc_tunegen
+-rwxrwxr-x 1 darek darek 172832 Dec 25 03:15 tsvc_unroll
+-rwxrwxr-x 1 darek darek 127776 Dec 25 03:15 tsvc_vw256
+-rwxrwxr-x 1 darek darek 119584 Dec 25 03:15 tsvc_znver1
+=== TSVC znver1 2026-12-25T03:16:01-05:00 load=0.43 ===
+WALL 353.01 s
+vdotr	     6.164	1.644824
+ vbor	     0.159	31924.046875
+=== TSVC vw256 2026-12-25T03:21:54-05:00 load=1.17 ===
+WALL 337.99 s
+vdotr	     5.131	1.644861
+ vbor	     0.151	31924.046875
+=== TSVC tune2 2026-12-25T03:27:32-05:00 load=1.00 ===
+WALL 323.86 s
+vdotr	     3.089	1.644861
+ vbor	     0.152	31924.046875
+=== TSVC tunebt 2026-12-25T03:32:56-05:00 load=1.00 ===
+WALL 342.48 s
+vdotr	     2.769	1.644879
+ vbor	     0.168	31924.046875
+=== TSVC tunegen 2026-12-25T03:38:38-05:00 load=1.00 ===
+WALL 337.27 s
+vdotr	     3.087	1.644861
+ vbor	     0.149	31924.046875
+=== TSVC unroll 2026-12-25T03:44:16-05:00 load=1.01 ===
+WALL 371.12 s
+vdotr	     6.155	1.644824
+ vbor	     0.159	31924.046875
+=== BENCH znver1 2026-12-25T03:50:27-05:00 load=1.03 ===
+dot16_c                          0.0495 ns/unit
+dot8_c                           0.0974 ns/unit
+dot16_intrin                     0.0411 ns/unit
+dot8_intrin                      0.0335 ns/unit
+store_aligned                    0.0976 ns/unit
+store_unaligned+1                0.1373 ns/unit
+fma_red                          0.1920 ns/unit
+fma_red4_manual                  0.1920 ns/unit
+sqrt_tp                          0.2457 ns/unit
+gather_scalar_L3                 0.5877 ns/unit
+gather_intrin_L3                 0.8813 ns/unit
+memcpy128_loop                   3.4521 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0700 ns/chain-iter
+lat_pmaddwd_xmm                  0.8000 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3100 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6300 ns/chain-iter
+sink 2374008000 96592034787.500000
+=== BENCH vw256 2026-12-25T03:50:27-05:00 load=1.02 ===
+dot16_c                          0.0391 ns/unit
+dot8_c                           0.1297 ns/unit
+dot16_intrin                     0.0357 ns/unit
+dot8_intrin                      0.0335 ns/unit
+store_aligned                    0.0940 ns/unit
+store_unaligned+1                0.1373 ns/unit
+fma_red                          0.1589 ns/unit
+fma_red4_manual                  0.1589 ns/unit
+sqrt_tp                          0.2550 ns/unit
+gather_scalar_L3                 0.5817 ns/unit
+gather_intrin_L3                 0.8648 ns/unit
+memcpy128_loop                   3.4668 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0700 ns/chain-iter
+lat_pmaddwd_xmm                  0.7900 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3100 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6400 ns/chain-iter
+sink 2374008000 96592014793.750000
+=== BENCH tune2 2026-12-25T03:50:28-05:00 load=1.02 ===
+dot16_c                          0.0397 ns/unit
+dot8_c                           0.1297 ns/unit
+dot16_intrin                     0.0412 ns/unit
+dot8_intrin                      0.0334 ns/unit
+store_aligned                    0.0915 ns/unit
+store_unaligned+1                0.1371 ns/unit
+fma_red                          0.0964 ns/unit
+fma_red4_manual                  0.0963 ns/unit
+sqrt_tp                          0.2433 ns/unit
+gather_scalar_L3                 0.5800 ns/unit
+gather_intrin_L3                 0.8672 ns/unit
+memcpy128_loop                   3.4790 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0700 ns/chain-iter
+lat_pmaddwd_xmm                  0.8000 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3200 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6400 ns/chain-iter
+sink 2374008000 96592014793.750000
+=== BENCH split 2026-12-25T03:50:29-05:00 load=1.02 ===
+dot16_c                          0.0500 ns/unit
+dot8_c                           0.0973 ns/unit
+dot16_intrin                     0.0411 ns/unit
+dot8_intrin                      0.0334 ns/unit
+store_aligned                    0.0975 ns/unit
+store_unaligned+1                0.1371 ns/unit
+fma_red                          0.1921 ns/unit
+fma_red4_manual                  0.1920 ns/unit
+sqrt_tp                          0.2460 ns/unit
+gather_scalar_L3                 0.5911 ns/unit
+gather_intrin_L3                 0.8705 ns/unit
+memcpy128_loop                   3.4817 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0700 ns/chain-iter
+lat_pmaddwd_xmm                  0.8000 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3200 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6300 ns/chain-iter
+sink 2374008000 96592034787.500000
+=== BENCH nosplit 2026-12-25T03:50:29-05:00 load=1.02 ===
+dot16_c                          0.0509 ns/unit
+dot8_c                           0.0973 ns/unit
+dot16_intrin                     0.0410 ns/unit
+dot8_intrin                      0.0334 ns/unit
+store_aligned                    0.0975 ns/unit
+store_unaligned+1                0.1375 ns/unit
+fma_red                          0.1920 ns/unit
+fma_red4_manual                  0.1920 ns/unit
+sqrt_tp                          0.2455 ns/unit
+gather_scalar_L3                 0.5869 ns/unit
+gather_intrin_L3                 0.8734 ns/unit
+memcpy128_loop                   3.4692 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0800 ns/chain-iter
+lat_pmaddwd_xmm                  0.8000 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3200 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6300 ns/chain-iter
+sink 2374008000 96592034787.500000
+=== BENCH prefetch 2026-12-25T03:50:30-05:00 load=1.02 ===
+dot16_c                          0.0449 ns/unit
+dot8_c                           0.1008 ns/unit
+dot16_intrin                     0.0420 ns/unit
+dot8_intrin                      0.0333 ns/unit
+store_aligned                    0.0835 ns/unit
+store_unaligned+1                0.1379 ns/unit
+fma_red                          0.0495 ns/unit
+fma_red4_manual                  0.0497 ns/unit
+sqrt_tp                          0.2452 ns/unit
+gather_scalar_L3                 0.6611 ns/unit
+gather_intrin_L3                 0.8693 ns/unit
+memcpy128_loop                   3.4399 ns/unit
+lat_sqrtps_xmm                   2.0700 ns/chain-iter
+lat_sqrtpd_xmm                   2.0700 ns/chain-iter
+lat_pmaddwd_xmm                  0.8000 ns/chain-iter
+lat_pmaddubsw_xmm                1.0500 ns/chain-iter
+lat_fma_xmm                      1.3200 ns/chain-iter
+lat_div32                        3.6300 ns/chain-iter
+lat_div64                        3.6300 ns/chain-iter
+sink 2374008000 96591925084.375000
+ALL DONE 2026-12-25T03:50:31-05:00
+1.02 1.01 1.09 1/762 234929

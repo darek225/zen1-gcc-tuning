@@ -1,0 +1,13 @@
+=== base-b494 /data/src/magnitude-pascal/target-tune-base/release/deps/seismic_cuda-b494b184aa03761c ===
+COUNT_RUN: 
+test result: ok. 114 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.05s
+TIMES: 0.05 0.06 0.05 0.05 0.05
+=== znver2-f11e /data/src/magnitude-pascal/target-tune-znver2/release/deps/seismic_cuda-f11ef0e2ef7f49d8 ===
+COUNT_RUN: 
+test result: ok. 113 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.05s
+TIMES: 0.05 0.05 0.05 0.05 0.05
+=== znver2-a3af /data/src/magnitude-pascal/target-tune-znver2/release/deps/seismic_cuda-a3af189928fef24c ===
+COUNT_RUN: 
+test result: ok. 114 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.05s
+TIMES: 0.05 0.05 0.05 0.05 0.05
+ZEN1_MAG_TIME_DONE

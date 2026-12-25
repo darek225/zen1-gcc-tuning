@@ -1,0 +1,1 @@
+{"engine_version": "0.1.91", "strata": "0.2.40", "cfg": "three-engine-strata", "ts": "2026-12-25T15:58:48-05:00", "cpu": "CPU_3900", "ram_mts": 2800, "engine": "strata", "engine_label": "Strata (prepared pack, CUDA build)", "model": "qwen4-35b-a3b-custom-ud-q4km-local", "leg": "short", "decode512_runs": [30.9, 30.4, 24.2]}
