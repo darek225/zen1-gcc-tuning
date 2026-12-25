@@ -31,6 +31,9 @@ Final numbers that landed with the ship:
   git apply --check on a pristine checkout, individually and in
   sequence. Patch 3 stays withheld, as documented in the package.
 
-Box state at close: production router /health 200, Xid count 10
-(unchanged from open), production build and router untouched; the test
-build lives in the scratch tree /data/src/llama-zen1-tune2.
+Box state at close: production router /health 200, production build and
+router untouched; the test build lives in the scratch tree
+/data/src/llama-zen1-tune2. Xid count went 10 at open to 13 at the final
+check; all 3 new Xids belong to the parallel Magnitude lane's
+magnitude-main GPU processes (pids 347559 and 533291), none to this
+task's test processes.
